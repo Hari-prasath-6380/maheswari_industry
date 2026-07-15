@@ -313,6 +313,30 @@
                                 class="fas fa-tachometer-alt"></i> Dashboard</a>
                     </div>
                 </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+        <div class="mobile-nav" id="mobileNav">
+            <div class="mobile-nav-header">
+                <span>Menu</span>
+                <button class="mobile-nav-close" onclick="closeMobileNav()">&times;</button>
+            </div>
+            <div class="mobile-search-bar">
+                <input type="text" id="mobileSearchInput" placeholder="Search furniture...">
+                <button onclick="window.location.href='index.html#collections'; closeMobileNav();"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="mobile-nav-body">
+                <a href="index.html" onclick="closeMobileNav()"><i class="fas fa-home"></i> Home</a>
+                <a href="index.html#collections" onclick="closeMobileNav()"><i class="fas fa-couch"></i> Shop</a>
+                <a href="#" onclick="closeMobileNav(); toggleWishlist();"><i class="fas fa-heart"></i> Wishlist</a>
+                <a href="cart.html" onclick="closeMobileNav()"><i class="fas fa-shopping-cart"></i> Cart</a>
+                <a href="orders.html" onclick="closeMobileNav()"><i class="fas fa-truck"></i> My Orders</a>
+                <a href="#" onclick="closeMobileNav(); openAuth('login');"><i class="fas fa-user"></i> Account</a>
             </div>
         </div>
     </header>
@@ -350,11 +374,9 @@
     </main>
 
     <!-- Footers and Modals (simplified or copy from index.html) -->
-    <footer class="main-footer" style="padding: 4rem 0; background: #1a1a1a; color: #fff;">
+    <footer class="simple-footer">
         <div class="container">
-            <div style="text-align: center;">
-                <p>&copy; 2026 Sri Maheswari Industries. All rights reserved.</p>
-            </div>
+            <p>&copy; 2026 Sri Maheswari Industries. All rights reserved.</p>
         </div>
     </footer>
 
@@ -508,12 +530,12 @@
                     <textarea id="shipAddress" class="form-control" rows="3" placeholder="Full delivery address"
                         required></textarea>
                 </div>
-                <div class="form-row" style="display: flex; gap: 1rem;">
-                    <div class="form-group" style="flex: 1;">
+                <div class="form-row">
+                    <div class="form-group">
                         <label>City</label>
                         <input id="shipCity" class="form-control" placeholder="City" required>
                     </div>
-                    <div class="form-group" style="flex: 1;">
+                    <div class="form-group">
                         <label>Pincode</label>
                         <input id="shipPincode" class="form-control" placeholder="Pincode" required>
                     </div>

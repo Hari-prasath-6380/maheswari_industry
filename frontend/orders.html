@@ -77,29 +77,53 @@
                                 class="fas fa-tachometer-alt"></i> Dashboard</a>
                     </div>
                 </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+        <div class="mobile-nav" id="mobileNav">
+            <div class="mobile-nav-header">
+                <span>Menu</span>
+                <button class="mobile-nav-close" onclick="closeMobileNav()">&times;</button>
+            </div>
+            <div class="mobile-search-bar">
+                <input type="text" id="mobileSearchInput" placeholder="Search furniture...">
+                <button onclick="window.location.href='index.html'; closeMobileNav();"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="mobile-nav-body">
+                <a href="index.html" onclick="closeMobileNav()"><i class="fas fa-home"></i> Home</a>
+                <a href="index.html#collections" onclick="closeMobileNav()"><i class="fas fa-couch"></i> Shop</a>
+                <a href="#" onclick="closeMobileNav(); toggleWishlist();"><i class="fas fa-heart"></i> Wishlist</a>
+                <a href="cart.html" onclick="closeMobileNav()"><i class="fas fa-shopping-cart"></i> Cart</a>
+                <a href="orders.html" onclick="closeMobileNav()"><i class="fas fa-truck"></i> My Orders</a>
+                <a href="#" onclick="closeMobileNav(); openAuth('login');"><i class="fas fa-user"></i> Account</a>
             </div>
         </div>
     </header>
 
     <main>
-        <section class="orders-page-section" style="padding: 4rem 0; min-height: 60vh; background: #fdfdfd;">
-            <div class="container" style="max-width: 800px; margin: 0 auto;">
-                <button class="btn btn-outline-primary" onclick="window.location.href='index.html'" style="margin-bottom: 2rem;">
-                    <i class="fas fa-arrow-left"></i> Back to Home
-                </button>
-                <h2 style="margin-bottom: 2rem; color: var(--primary);">My Orders</h2>
-                <div id="orderTrackingList" style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); min-height: 300px;">
+        <section class="page-section">
+            <div class="container order-list-container">
+                <div class="page-back-btn">
+                    <button class="btn btn-outline-primary" onclick="window.location.href='index.html'">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </button>
+                </div>
+                <h2>My Orders</h2>
+                <div class="page-card" id="orderTrackingList">
                     <!-- Items rendered by renderTrackOrder() -->
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="main-footer" style="padding: 4rem 0; background: #1a1a1a; color: #fff;">
+    <footer class="simple-footer">
         <div class="container">
-            <div style="text-align: center;">
-                <p>&copy; 2026 Sri Maheswari Industries. All rights reserved.</p>
-            </div>
+            <p>&copy; 2026 Sri Maheswari Industries. All rights reserved.</p>
         </div>
     </footer>
 

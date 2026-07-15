@@ -1,3 +1,4 @@
-2026/03/28-22:44:30.266 7a4 Reusing MANIFEST D:\MENTOR\Consultany Projects\Maheswari Industries 2\Maheswari Industries\backend\.wwebjs_auth\session\Default\Session Storage/MANIFEST-000001
-2026/03/28-22:44:30.268 7a4 Recovering log #3
-2026/03/28-22:44:30.270 7a4 Reusing old log D:\MENTOR\Consultany Projects\Maheswari Industries 2\Maheswari Industries\backend\.wwebjs_auth\session\Default\Session Storage/000003.log 
+2026/07/15-09:43:14.072 2bac Creating DB D:\PROJECT\Maheswari Industries\Maheswari Industries\backend\.wwebjs_auth\session\Default\Session Storage since it was missing.
+2026/07/15-09:43:14.285 2bac Reusing MANIFEST D:\PROJECT\Maheswari Industries\Maheswari Industries\backend\.wwebjs_auth\session\Default\Session Storage/MANIFEST-000001
+2026/07/15-09:43:14.286 2bac Recovering log #3
+2026/07/15-09:43:14.289 2bac Reusing old log D:\PROJECT\Maheswari Industries\Maheswari Industries\backend\.wwebjs_auth\session\Default\Session Storage/000003.log 

@@ -444,7 +444,12 @@
   </style>
 </head>
 
-<body>
+<body class="admin-page">
+
+  <!-- Mobile Sidebar Toggle -->
+  <button class="admin-mobile-toggle" id="adminSidebarToggle" onclick="toggleAdminSidebar()">
+    <i class="fas fa-bars"></i>
+  </button>
 
   <!-- Sidebar -->
   <div class="sidebar">
@@ -772,6 +777,22 @@
   <script>
     // Constants
     // API points to the one defined in script.js
+
+    // Admin sidebar toggle for mobile
+    function toggleAdminSidebar() {
+      document.querySelector('.sidebar').classList.toggle('open');
+    }
+
+    // Close sidebar when clicking on nav item on mobile
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.sidebar .nav-item').forEach(item => {
+        item.addEventListener('click', () => {
+          if (window.innerWidth < 768) {
+            document.querySelector('.sidebar').classList.remove('open');
+          }
+        });
+      });
+    });
 
     // Init
     window.addEventListener('load', () => {

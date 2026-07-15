@@ -236,22 +236,30 @@
             <div class="mega-menu">
               <div class="mega-column">
                 <h4>Desks</h4>
-                <a href="#collections" onclick="filterByCategory('Study', 'Desks', 'School Desk', event)">School Desk</a>
-                <a href="#collections" onclick="filterByCategory('Study', 'Desks', 'College Desk', event)">College Desk</a>
-                <a href="#collections" onclick="filterByCategory('Study', 'Desks', 'Office Desk', event)">Office Desk</a>
-                <a href="#collections" onclick="filterByCategory('Study', 'Desks', 'Gaming Desk', event)">Gaming Desk</a>
+                <a href="#collections" onclick="filterByCategory('Study', 'Desks', 'School Desk', event)">School
+                  Desk</a>
+                <a href="#collections" onclick="filterByCategory('Study', 'Desks', 'College Desk', event)">College
+                  Desk</a>
+                <a href="#collections" onclick="filterByCategory('Study', 'Desks', 'Office Desk', event)">Office
+                  Desk</a>
+                <a href="#collections" onclick="filterByCategory('Study', 'Desks', 'Gaming Desk', event)">Gaming
+                  Desk</a>
               </div>
               <div class="mega-column">
                 <h4>Chairs</h4>
-                <a href="#collections" onclick="filterByCategory('Study', 'Chairs', 'Study Chairs', event)">Study Chairs</a>
-                <a href="#collections" onclick="filterByCategory('Study', 'Chairs', 'Office Chairs', event)">Office Chairs</a>
-                <a href="#collections" onclick="filterByCategory('Study', 'Chairs', 'Racing Chairs', event)">Racing Chairs</a>
+                <a href="#collections" onclick="filterByCategory('Study', 'Chairs', 'Study Chairs', event)">Study
+                  Chairs</a>
+                <a href="#collections" onclick="filterByCategory('Study', 'Chairs', 'Office Chairs', event)">Office
+                  Chairs</a>
+                <a href="#collections" onclick="filterByCategory('Study', 'Chairs', 'Racing Chairs', event)">Racing
+                  Chairs</a>
               </div>
               <div class="mega-column">
                 <h4>Storage</h4>
                 <a href="#collections" onclick="filterByCategory('Study', 'Storage', 'Shelves', event)">Shelves</a>
                 <a href="#collections" onclick="filterByCategory('Study', 'Storage', 'Bookcases', event)">Bookcases</a>
-                <a href="#collections" onclick="filterByCategory('Study', 'Storage', 'File Cabinets', event)">File Cabinets</a>
+                <a href="#collections" onclick="filterByCategory('Study', 'Storage', 'File Cabinets', event)">File
+                  Cabinets</a>
               </div>
               <div class="mega-column mega-promo">
                 <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=400&q=60"
@@ -267,206 +275,209 @@
         </ul>
       </div>
     </nav>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+      <div class="mobile-nav-header">
+        <span>Menu</span>
+        <button class="mobile-nav-close" onclick="closeMobileNav()">&times;</button>
+      </div>
+      <div class="mobile-search-bar">
+        <input type="text" id="mobileSearchInput" placeholder="Search furniture...">
+        <button onclick="window.location.href='#collections'; closeMobileNav();"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="mobile-nav-body">
+        <a href="#collections" onclick="closeMobileNav()"><i class="fas fa-couch"></i> Living Room</a>
+        <a href="#collections" onclick="closeMobileNav()"><i class="fas fa-bed"></i> Bedroom</a>
+        <a href="#collections" onclick="closeMobileNav()"><i class="fas fa-utensils"></i> Dining</a>
+        <a href="#collections" onclick="closeMobileNav()"><i class="fas fa-archive"></i> Storage</a>
+        <a href="#collections" onclick="closeMobileNav()"><i class="fas fa-laptop"></i> Study</a>
+        <hr>
+        <a href="#" onclick="closeMobileNav(); toggleWishlist();"><i class="fas fa-heart"></i> Wishlist</a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+        <a href="#" onclick="closeMobileNav(); openAuth('login');"><i class="fas fa-user"></i> Account</a>
+        <a href="orders.html"><i class="fas fa-truck"></i> My Orders</a>
+      </div>
+    </div>
   </header>
 
-  <!-- Mobile Nav -->
-  <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
-  <div class="mobile-nav" id="mobileNav">
-    <div class="mobile-nav-header">
-      <span>Menu</span>
-      <button class="close-btn" onclick="closeMobileNav()"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="mobile-nav-body">
-      <a href="#" onclick="filterByCategory('Living', event);closeMobileNav()"><i class="fas fa-couch"></i> Living
-        Room</a>
-      <a href="#" onclick="filterByCategory('Bedroom', event);closeMobileNav()"><i class="fas fa-bed"></i> Bedroom</a>
-      <a href="#" onclick="filterByCategory('Dining', event);closeMobileNav()"><i class="fas fa-utensils"></i>
-        Dining</a>
-      <a href="#" onclick="filterByCategory('Storage', event);closeMobileNav()"><i class="fas fa-archive"></i>
-        Storage</a>
-      <a href="#" onclick="filterByCategory('Study', event);closeMobileNav()"><i class="fas fa-laptop"></i> Study</a>
-      <hr>
-      <a href="#" onclick="openAuth('login');closeMobileNav()"><i class="fas fa-sign-in-alt"></i> Login</a>
-      <a href="#" onclick="openAuth('register');closeMobileNav()"><i class="fas fa-user-plus"></i> Sign Up</a>
-      <a href="orders.html" id="mobileTrackOrderBtn" class="hidden"><i class="fas fa-truck"></i> My Orders</a>
-      <a href="#" onclick="openAdminAuth();closeMobileNav()" id="mobileAdminBtn"><i class="fas fa-lock"></i> Admin</a>
-    </div>
-  </div>
+  <main>
+    <!-- Hero Slider -->
+    <section class="hero-slider">
+      <div class="hero-slide active"
+        style="background-image:
+        url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=80')">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="hero-tag">Premium Collection</span>
+            <h1>Transform Your Living Space</h1>
+            <p>Discover handcrafted furniture that blends comfort with elegance. Up to 40% off on select items.</p>
+            <div class="hero-buttons">
+              <button class="btn btn-primary"
+                onclick="document.getElementById('collections').scrollIntoView({behavior:'smooth'})">Shop Now <i
+                  class="fas fa-arrow-right"></i></button>
+              <button class="btn btn-outline-light"
+                onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Explore
+                Categories</button>
+            </div>
+          </div>
+      </div>
+      <div class="hero-slide"
+        style="background-image: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=2000&q=80')">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-tag">Bedroom Bliss</span>
+          <h1>Sleep in Style & Comfort</h1>
+          <p>Premium beds and mattresses crafted for the perfect night's rest.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="filterByCategory('Bedroom', event)">Shop Bedroom</button>
+            <button class="btn btn-outline-light"
+              onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Our Story</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide"
+        style="background-image: url('https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=2000&q=80')">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="hero-tag">Dining Excellence</span>
+          <h1>Where Families Come Together</h1>
+          <p>Elegant dining sets crafted from premium solid wood.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="filterByCategory('Dining', event)">Shop Dining</button>
+            <button class="btn btn-outline-light" onclick="openAuth('register')">Join Us</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <button class="hero-prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+        <div class="hero-dots">
+          <span class="hero-dot active" onclick="goToSlide(0)"></span>
+          <span class="hero-dot" onclick="goToSlide(1)"></span>
+          <span class="hero-dot" onclick="goToSlide(2)"></span>
+        </div>
+        <button class="hero-next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+      </div>
+      </section>
 
-  <!-- Hero Slider -->
-  <section class="hero-slider">
-    <div class="hero-slide active"
-      style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=80')">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <span class="hero-tag">Premium Collection</span>
-        <h1>Transform Your Living Space</h1>
-        <p>Discover handcrafted furniture that blends comfort with elegance. Up to 40% off on select items.</p>
-        <div class="hero-buttons">
-          <button class="btn btn-primary"
-            onclick="document.getElementById('collections').scrollIntoView({behavior:'smooth'})">Shop Now <i
-              class="fas fa-arrow-right"></i></button>
-          <button class="btn btn-outline-light"
-            onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Explore
-            Categories</button>
+      <!-- Trust Indicators -->
+      <section class="trust-bar">
+        <div class="container">
+          <div class="trust-items">
+            <div class="trust-item">
+              <i class="fas fa-users"></i>
+              <div class="trust-text">
+                <strong>50,000+</strong>
+                <span>Happy Customers</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <i class="fas fa-truck"></i>
+              <div class="trust-text">
+                <strong>Free</strong>
+                <span>Delivery & Installation</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <i class="fas fa-shield-alt"></i>
+              <div class="trust-text">
+                <strong>5 Year</strong>
+                <span>Warranty</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <i class="fas fa-industry"></i>
+              <div class="trust-text">
+                <strong>Own</strong>
+                <span>Manufacturing</span>
+              </div>
+            </div>
+            <div class="trust-item">
+              <i class="fas fa-store"></i>
+              <div class="trust-text">
+                <strong>Store</strong>
+                <span>Coimbatore</span>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-    <div class="hero-slide"
-      style="background-image: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=2000&q=80')">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <span class="hero-tag">Bedroom Bliss</span>
-        <h1>Sleep in Style & Comfort</h1>
-        <p>Premium beds and mattresses crafted for the perfect night's rest.</p>
-        <div class="hero-buttons">
-          <button class="btn btn-primary" onclick="filterByCategory('Bedroom', event)">Shop Bedroom</button>
-          <button class="btn btn-outline-light"
-            onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Our Story</button>
-        </div>
-      </div>
-    </div>
-    <div class="hero-slide"
-      style="background-image: url('https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=2000&q=80')">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <span class="hero-tag">Dining Excellence</span>
-        <h1>Where Families Come Together</h1>
-        <p>Elegant dining sets crafted from premium solid wood.</p>
-        <div class="hero-buttons">
-          <button class="btn btn-primary" onclick="filterByCategory('Dining', event)">Shop Dining</button>
-          <button class="btn btn-outline-light" onclick="openAuth('register')">Join Us</button>
-        </div>
-      </div>
-    </div>
-    <div class="hero-controls">
-      <button class="hero-prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
-      <div class="hero-dots">
-        <span class="hero-dot active" onclick="goToSlide(0)"></span>
-        <span class="hero-dot" onclick="goToSlide(1)"></span>
-        <span class="hero-dot" onclick="goToSlide(2)"></span>
-      </div>
-      <button class="hero-next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
-    </div>
-  </section>
+      </section>
 
-  <!-- Trust Indicators -->
-  <section class="trust-bar">
-    <div class="container">
-      <div class="trust-items">
-        <div class="trust-item">
-          <i class="fas fa-users"></i>
-          <div class="trust-text">
-            <strong>50,000+</strong>
-            <span>Happy Customers</span>
+      <!-- Shop By Category -->
+      <section id="categories" class="categories-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Shop By Categories</h2>
+            <p>Browse our extensive collection of premium furniture</p>
+          </div>
+          <div class="categories-grid">
+            <div class="category-card" onclick="filterByCategory('Living', 'Sofas', '', event)">
+              <div class="category-img">
+                <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=60"
+                  alt="Sofas">
+              </div>
+              <div class="category-info">
+                <h3>SOFAS</h3>
+                <span>Explore designs</span>
+              </div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Bedroom', 'Beds', '', event)">
+              <div class="category-img">
+                <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=60"
+                  alt="Beds">
+              </div>
+              <div class="category-info">
+                <h3>BEDS</h3>
+                <span>Explore designs</span>
+              </div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Dining', event)">
+              <div class="category-img">
+                <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=600&q=60"
+                  alt="Dining">
+              </div>
+              <div class="category-info">
+                <h3>DINING</h3>
+                <span>Explore designs</span>
+              </div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Storage', event)">
+              <div class="category-img">
+                <img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=600&q=60"
+                  alt="Storage">
+              </div>
+              <div class="category-info">
+                <h3>STORAGE</h3>
+                <span>Explore designs</span>
+              </div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Living', 'Tables', '', event)">
+              <div class="category-img">
+                <img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=600&q=60"
+                  alt="Coffee Tables">
+              </div>
+              <div class="category-info">
+                <h3>TABLES</h3>
+                <span>Explore designs</span>
+              </div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Living', 'Seating', '', event)">
+              <div class="category-img">
+                <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=600&q=60"
+                  alt="Chairs">
+              </div>
+              <div class="category-info">
+                <h3>CHAIRS</h3>
+                <span>Explore designs</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="trust-item">
-          <i class="fas fa-truck"></i>
-          <div class="trust-text">
-            <strong>Free</strong>
-            <span>Delivery & Installation</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <i class="fas fa-shield-alt"></i>
-          <div class="trust-text">
-            <strong>5 Year</strong>
-            <span>Warranty</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <i class="fas fa-industry"></i>
-          <div class="trust-text">
-            <strong>Own</strong>
-            <span>Manufacturing</span>
-          </div>
-        </div>
-        <div class="trust-item">
-          <i class="fas fa-store"></i>
-          <div class="trust-text">
-            <strong>Store</strong>
-            <span>Coimbatore</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- Shop By Category -->
-  <section id="categories" class="categories-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Shop By Categories</h2>
-        <p>Browse our extensive collection of premium furniture</p>
-      </div>
-      <div class="categories-grid">
-        <div class="category-card" onclick="filterByCategory('Living', 'Sofas', '', event)">
-          <div class="category-img">
-            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=60"
-              alt="Sofas">
-          </div>
-          <div class="category-info">
-            <h3>SOFAS</h3>
-            <span>Explore designs</span>
-          </div>
-        </div>
-        <div class="category-card" onclick="filterByCategory('Bedroom', 'Beds', '', event)">
-          <div class="category-img">
-            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=60"
-              alt="Beds">
-          </div>
-          <div class="category-info">
-            <h3>BEDS</h3>
-            <span>Explore designs</span>
-          </div>
-        </div>
-        <div class="category-card" onclick="filterByCategory('Dining', event)">
-          <div class="category-img">
-            <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=600&q=60"
-              alt="Dining">
-          </div>
-          <div class="category-info">
-            <h3>DINING</h3>
-            <span>Explore designs</span>
-          </div>
-        </div>
-        <div class="category-card" onclick="filterByCategory('Storage', event)">
-          <div class="category-img">
-            <img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=600&q=60"
-              alt="Storage">
-          </div>
-          <div class="category-info">
-            <h3>STORAGE</h3>
-            <span>Explore designs</span>
-          </div>
-        </div>
-        <div class="category-card" onclick="filterByCategory('Living', 'Tables', '', event)">
-          <div class="category-img">
-            <img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=600&q=60"
-              alt="Coffee Tables">
-          </div>
-          <div class="category-info">
-            <h3>TABLES</h3>
-            <span>Explore designs</span>
-          </div>
-        </div>
-        <div class="category-card" onclick="filterByCategory('Living', 'Seating', '', event)">
-          <div class="category-img">
-            <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=600&q=60"
-              alt="Chairs">
-          </div>
-          <div class="category-info">
-            <h3>CHAIRS</h3>
-            <span>Explore designs</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Promotional Banners -->
-  <!-- <section class="promo-section">
+      <!-- Promotional Banners -->
+      <!-- <section class="promo-section">
     <div class="container">
       <div class="promo-grid">
         <div class="promo-banner large"
@@ -498,688 +509,702 @@
     </div>
   </section> -->
 
-  <!-- Best Sellers / Products -->
-  <section id="collections" class="products-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Best Selling Furniture</h2>
-        <p>Top-rated products loved by our customers</p>
-      </div>
-
-      <!-- Category Tabs -->
-      <div class="category-tabs">
-        <button class="tab-btn active" data-category="" onclick="filterProducts('')">All</button>
-        <button class="tab-btn" data-category="Living" onclick="filterProducts('Living')">Living Room</button>
-        <button class="tab-btn" data-category="Bedroom" onclick="filterProducts('Bedroom')">Bedroom</button>
-        <button class="tab-btn" data-category="Dining" onclick="filterProducts('Dining')">Dining</button>
-        <button class="tab-btn" data-category="Storage" onclick="filterProducts('Storage')">Storage</button>
-        <button class="tab-btn" data-category="Seating" onclick="filterProducts('Seating')">Seating</button>
-        <button class="tab-btn" data-category="Study" onclick="filterProducts('Study')">Study</button>
-        <button class="tab-btn" data-category="Hospitals" onclick="filterProducts('Hospitals')">Hospitals</button>
-        <button class="tab-btn" data-category="School/College" onclick="filterProducts('School/College')">School/College</button>
-      </div>
-
-      <!-- Filter Bar -->
-      <div id="filterBar" class="filter-bar">
-        <div class="filter-main">
-          <div class="filter-group" id="subCategoryGroup">
-            <span class="filter-label">Subcategories:</span>
-            <div id="subCategoryChips" class="chip-container">
-              <!-- Chips will be added via JS -->
-              <span class="no-subcategory">Select a category to see subcategories</span>
-            </div>
+      <!-- Best Sellers / Products -->
+      <section id="collections" class="products-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Best Selling Furniture</h2>
+            <p>Top-rated products loved by our customers</p>
           </div>
-          
-          <div class="filter-actions">
-            <div class="filter-item">
-              <label for="sortProducts">Sort By</label>
-              <select id="sortProducts" onchange="applyFilters()">
-                <option value="default">Default</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
-                <option value="rating">Top Rated</option>
-                <option value="newest">Newest First</option>
-              </select>
-            </div>
-            
-            <div class="filter-item price-filter">
-              <label>Price Range: <span id="priceDisplay">₹1,00,000+</span></label>
-              <div class="price-slider-wrapper">
-                <input type="range" id="maxPriceRange" min="500" max="100000" step="500" value="100000" oninput="applyFilters()">
+
+          <!-- Category Tabs -->
+          <div class="category-tabs">
+            <button class="tab-btn active" data-category="" onclick="filterProducts('')">All</button>
+            <button class="tab-btn" data-category="Living" onclick="filterProducts('Living')">Living Room</button>
+            <button class="tab-btn" data-category="Bedroom" onclick="filterProducts('Bedroom')">Bedroom</button>
+            <button class="tab-btn" data-category="Dining" onclick="filterProducts('Dining')">Dining</button>
+            <button class="tab-btn" data-category="Storage" onclick="filterProducts('Storage')">Storage</button>
+            <button class="tab-btn" data-category="Seating" onclick="filterProducts('Seating')">Seating</button>
+            <button class="tab-btn" data-category="Study" onclick="filterProducts('Study')">Study</button>
+            <button class="tab-btn" data-category="Hospitals" onclick="filterProducts('Hospitals')">Hospitals</button>
+            <button class="tab-btn" data-category="School/College"
+              onclick="filterProducts('School/College')">School/College</button>
+          </div>
+
+          <!-- Filter Bar -->
+          <div id="filterBar" class="filter-bar">
+            <div class="filter-main">
+              <div class="filter-group" id="subCategoryGroup">
+                <span class="filter-label">Subcategories:</span>
+                <div id="subCategoryChips" class="chip-container">
+                  <!-- Chips will be added via JS -->
+                  <span class="no-subcategory">Select a category to see subcategories</span>
+                </div>
+              </div>
+
+              <div class="filter-actions">
+                <div class="filter-item">
+                  <label for="sortProducts">Sort By</label>
+                  <select id="sortProducts" onchange="applyFilters()">
+                    <option value="default">Default</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                    <option value="newest">Newest First</option>
+                  </select>
+                </div>
+
+                <div class="filter-item price-filter">
+                  <label>Price Range: <span id="priceDisplay">₹1,00,000+</span></label>
+                  <div class="price-slider-wrapper">
+                    <input type="range" id="maxPriceRange" min="500" max="100000" step="500" value="100000"
+                      oninput="applyFilters()">
+                  </div>
+                </div>
+
+                <button class="btn-clear" onclick="clearFilters()" title="Clear All Filters">
+                  <i class="fas fa-redo"></i> Reset
+                </button>
               </div>
             </div>
+          </div>
 
-            <button class="btn-clear" onclick="clearFilters()" title="Clear All Filters">
-              <i class="fas fa-redo"></i> Reset
-            </button>
+          <!-- Product Grid -->
+          <div id="productGrid" class="product-grid">
+            <!-- Products rendered via JS -->
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Product Grid -->
-      <div id="productGrid" class="product-grid">
-        <!-- Products rendered via JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Shop By Room -->
-  <section class="shop-by-room">
-    <div class="container">
-      <div class="section-header">
-        <h2>Shop By Room</h2>
-        <p>Furnish every corner of your home</p>
-      </div>
-      <div class="room-grid">
-        <div class="room-card" onclick="filterByCategory('Living', event)">
-          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=60"
-            alt="Living Room">
-          <div class="room-overlay">
-            <h3>Living Room</h3>
-            <span>150+ Products</span>
+      <!-- Shop By Room -->
+      <section class="shop-by-room">
+        <div class="container">
+          <div class="section-header">
+            <h2>Shop By Room</h2>
+            <p>Furnish every corner of your home</p>
           </div>
-        </div>
-        <div class="room-card" onclick="filterByCategory('Bedroom', event)">
-          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=60"
-            alt="Bedroom">
-          <div class="room-overlay">
-            <h3>Bedroom</h3>
-            <span>120+ Products</span>
-          </div>
-        </div>
-        <div class="room-card" onclick="filterByCategory('Dining', event)">
-          <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=60"
-            alt="Dining Room">
-          <div class="room-overlay">
-            <h3>Dining Room</h3>
-            <span>80+ Products</span>
-          </div>
-        </div>
-        <div class="room-card" onclick="filterByCategory('Study', event)">
-          <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=60"
-            alt="Study Room">
-          <div class="room-overlay">
-            <h3>Study Room</h3>
-            <span>60+ Products</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Why Choose Us -->
-  <section class="features-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Why Choose Maheswari Industries?</h2>
-        <p>We're committed to delivering quality, comfort, and style</p>
-      </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-hammer"></i></div>
-          <h3>Handcrafted Excellence</h3>
-          <p>Every piece is meticulously crafted by skilled artisans with decades of experience.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-tree"></i></div>
-          <h3>Premium Solid Wood</h3>
-          <p>We use only the finest Sheesham, Teak, and Mango wood from sustainable forests.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-palette"></i></div>
-          <h3>Custom Designs</h3>
-          <p>Get furniture customized to your exact size, color, and finish requirements.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-truck"></i></div>
-          <h3>Free Delivery</h3>
-          <p>Free delivery and professional installation across India.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
-          <h3>5 Year Warranty</h3>
-          <p>All furniture comes with a comprehensive 5-year warranty.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fas fa-undo"></i></div>
-          <h3>30-Day Returns</h3>
-          <p>Not satisfied? Return within 30 days for a full refund.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Gallery Section -->
-  <section id="gallery" class="gallery-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Our Craftsmanship Gallery</h2>
-        <p>A glimpse into the beautiful homes we've helped create</p>
-      </div>
-      <div id="galleryGrid" class="gallery-grid">
-        <!-- Gallery items rendered via JS -->
-      </div>
-      <div style="text-align: center; margin-top: 3rem;">
-        <button class="btn btn-outline-primary" onclick="window.location.href='#contact'">Start Your Custom
-          Project</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Customer Testimonials -->
-  <section class="testimonials-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Customer Stories</h2>
-        <p>Hear from our happy customers</p>
-      </div>
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <div class="testimonial-img">
-            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=60"
-              alt="Customer Home">
-          </div>
-          <div class="testimonial-content">
-            <div class="stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                class="fas fa-star"></i><i class="fas fa-star"></i>
+          <div class="room-grid">
+            <div class="room-card" onclick="filterByCategory('Living', event)">
+              <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=60"
+                alt="Living Room">
+              <div class="room-overlay">
+                <h3>Living Room</h3>
+                <span>150+ Products</span>
+              </div>
             </div>
-            <p>"The quality exceeded all my expectations. My living room looks absolutely stunning now!"</p>
-            <div class="testimonial-author">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=60"
-                alt="Customer">
-              <div>
-                <strong>Rajesh Kumar</strong>
-                <span>Coimbatore</span>
+            <div class="room-card" onclick="filterByCategory('Bedroom', event)">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=60"
+                alt="Bedroom">
+              <div class="room-overlay">
+                <h3>Bedroom</h3>
+                <span>120+ Products</span>
+              </div>
+            </div>
+            <div class="room-card" onclick="filterByCategory('Dining', event)">
+              <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=60"
+                alt="Dining Room">
+              <div class="room-overlay">
+                <h3>Dining Room</h3>
+                <span>80+ Products</span>
+              </div>
+            </div>
+            <div class="room-card" onclick="filterByCategory('Study', event)">
+              <img src="https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=60"
+                alt="Study Room">
+              <div class="room-overlay">
+                <h3>Study Room</h3>
+                <span>60+ Products</span>
               </div>
             </div>
           </div>
         </div>
-        <div class="testimonial-card">
-          <div class="testimonial-img">
-            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=60"
-              alt="Customer Home">
-          </div>
-          <div class="testimonial-content">
-            <div class="stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>"Bought our entire bedroom set from here. The solid wood quality is amazing!"</p>
-            <div class="testimonial-author">
-              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=60"
-                alt="Customer">
-              <div>
-                <strong>Priya Sharma</strong>
-                <span>Chennai</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-img">
-            <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=600&q=60"
-              alt="Customer Home">
-          </div>
-          <div class="testimonial-content">
-            <div class="stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                class="fas fa-star"></i><i class="fas fa-star"></i>
-            </div>
-            <p>"The dining table is absolutely gorgeous. Great value for money!"</p>
-            <div class="testimonial-author">
-              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=60"
-                alt="Customer">
-              <div>
-                <strong>Amit Patel</strong>
-                <span>Bangalore</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- About Section -->
-  <section id="about" class="about-section">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-content">
-          <span class="section-tag">About Us</span>
-          <h2>Crafting Premium Furniture Since 1995</h2>
-          <p>Maheswari Industries has been at the forefront of furniture manufacturing in India for over 25 years. Our
-            commitment to quality, craftsmanship, and customer satisfaction has made us a trusted name in homes across
-            the nation.</p>
-          <div class="about-stats">
-            <div class="stat">
-              <strong>25+</strong>
-              <span>Years</span>
+      <!-- Why Choose Us -->
+      <section class="features-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Why Choose Maheswari Industries?</h2>
+            <p>We're committed to delivering quality, comfort, and style</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-hammer"></i></div>
+              <h3>Handcrafted Excellence</h3>
+              <p>Every piece is meticulously crafted by skilled artisans with decades of experience.</p>
             </div>
-            <div class="stat">
-              <strong>50K+</strong>
-              <span>Customers</span>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-tree"></i></div>
+              <h3>Premium Solid Wood</h3>
+              <p>We use only the finest Sheesham, Teak, and Mango wood from sustainable forests.</p>
             </div>
-            <div class="stat">
-              <strong>500+</strong>
-              <span>Products</span>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-palette"></i></div>
+              <h3>Custom Designs</h3>
+              <p>Get furniture customized to your exact size, color, and finish requirements.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-truck"></i></div>
+              <h3>Free Delivery</h3>
+              <p>Free delivery and professional installation across India.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+              <h3>5 Year Warranty</h3>
+              <p>All furniture comes with a comprehensive 5-year warranty.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fas fa-undo"></i></div>
+              <h3>30-Day Returns</h3>
+              <p>Not satisfied? Return within 30 days for a full refund.</p>
             </div>
           </div>
-          <button class="btn btn-primary"
-            onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
         </div>
-        <div class="about-image">
-          <img src="https://images.unsplash.com/photo-1581428982868-e410dd047a90?auto=format&fit=crop&w=800&q=60"
-            alt="Furniture Workshop">
-          <div class="experience-badge">
-            <strong>25+</strong>
-            <span>Years</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="contact-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Get in Touch</h2>
-        <p>Have questions? Need a custom quote? We're here to help!</p>
+      <!-- Gallery Section -->
+      <section id="gallery" class="gallery-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Our Craftsmanship Gallery</h2>
+            <p>A glimpse into the beautiful homes we've helped create</p>
+          </div>
+          <div id="galleryGrid" class="gallery-grid">
+            <!-- Gallery items rendered via JS -->
+          </div>
+          <div style="text-align: center; margin-top: 3rem;">
+            <button class="btn btn-outline-primary" onclick="window.location.href='#contact'">Start Your Custom
+              Project</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Customer Testimonials -->
+      <section class="testimonials-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Customer Stories</h2>
+            <p>Hear from our happy customers</p>
+          </div>
+          <div class="testimonials-grid">
+            <div class="testimonial-card">
+              <div class="testimonial-img">
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=60"
+                  alt="Customer Home">
+              </div>
+              <div class="testimonial-content">
+                <div class="stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"The quality exceeded all my expectations. My living room looks absolutely stunning now!"</p>
+                <div class="testimonial-author">
+                  <img
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=60"
+                    alt="Customer">
+                  <div>
+                    <strong>Rajesh Kumar</strong>
+                    <span>Coimbatore</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="testimonial-img">
+                <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=60"
+                  alt="Customer Home">
+              </div>
+              <div class="testimonial-content">
+                <div class="stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"Bought our entire bedroom set from here. The solid wood quality is amazing!"</p>
+                <div class="testimonial-author">
+                  <img
+                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=60"
+                    alt="Customer">
+                  <div>
+                    <strong>Priya Sharma</strong>
+                    <span>Chennai</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="testimonial-img">
+                <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=600&q=60"
+                  alt="Customer Home">
+              </div>
+              <div class="testimonial-content">
+                <div class="stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"The dining table is absolutely gorgeous. Great value for money!"</p>
+                <div class="testimonial-author">
+                  <img
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=60"
+                    alt="Customer">
+                  <div>
+                    <strong>Amit Patel</strong>
+                    <span>Bangalore</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="about-section">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-content">
+              <span class="section-tag">About Us</span>
+              <h2>Crafting Premium Furniture Since 1995</h2>
+              <p>Maheswari Industries has been at the forefront of furniture manufacturing in India for over 25 years.
+                Our
+                commitment to quality, craftsmanship, and customer satisfaction has made us a trusted name in homes
+                across
+                the nation.</p>
+              <div class="about-stats">
+                <div class="stat">
+                  <strong>25+</strong>
+                  <span>Years</span>
+                </div>
+                <div class="stat">
+                  <strong>50K+</strong>
+                  <span>Customers</span>
+                </div>
+                <div class="stat">
+                  <strong>500+</strong>
+                  <span>Products</span>
+                </div>
+              </div>
+              <button class="btn btn-primary"
+                onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+            </div>
+            <div class="about-image">
+              <img src="https://images.unsplash.com/photo-1581428982868-e410dd047a90?auto=format&fit=crop&w=800&q=60"
+                alt="Furniture Workshop">
+              <div class="experience-badge">
+                <strong>25+</strong>
+                <span>Years</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="contact-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Get in Touch</h2>
+            <p>Have questions? Need a custom quote? We're here to help!</p>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-form-card">
+              <h3>Send us a Message</h3>
+              <form id="contactForm">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" placeholder="Your name" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" class="form-control" placeholder="+91 98765 43210" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Email Address</label>
+                  <input type="email" class="form-control" placeholder="your.email@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label>Message</label>
+                  <textarea class="form-control" rows="4" placeholder="Tell us about your requirements..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-paper-plane"></i> Send
+                  Message</button>
+              </form>
+            </div>
+            <div class="contact-info-card">
+              <h3>Contact Information</h3>
+              <div class="contact-info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                  <strong>Visit Our Store</strong>
+                  <p>S.F.No.89/8B, Sri Krishna Industrial Estate,<br>Keeranatham Rd, Saravanampatti,<br>Coimbatore,
+                    Tamil
+                    Nadu</p>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                  <strong>Call Us</strong>
+                  <p>+91 70102 66795<br>+91 94439 22807</p>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                  <strong>Email Us</strong>
+                  <p>hello@maheswari.com</p>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <i class="fas fa-clock"></i>
+                <div>
+                  <strong>Business Hours</strong>
+                  <p>Monday - Saturday: 8:30 AM - 8:00 PM<br>Sunday: Closed</p>
+                </div>
+              </div>
+              <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+              </div>
+              <a href="https://www.google.com/maps/search/S.F.No.89%2F8B,+Sri+Krishna+Industrial+Estate,+Keeranatham+Rd,+Saravanampatti,+Coimbatore,+Tamil+Nadu"
+                target="_blank" class="location-map">
+                <div class="location-map-overlay">
+                  <span class="btn">View on Google Maps</span>
+                </div>
+                <iframe
+                  src="https://maps.google.com/maps?q=S.F.No.89/8B,%20Sri%20Krishna%20Industrial%20Estate,%20Keeranatham%20Rd,%20Saravanampatti,%20Coimbatore,%20Tamil%20Nadu&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+      <!-- Newsletter -->
+      <section class="newsletter-section">
+        <div class="container">
+          <div class="newsletter-content">
+            <div class="newsletter-text">
+              <h2>Subscribe & Get 10% OFF</h2>
+              <p>Join our newsletter for exclusive deals and new arrivals.</p>
+            </div>
+            <form class="newsletter-form">
+              <input type="email" placeholder="Enter your email address" required>
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="main-footer">
+        <div class="container">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <div class="footer-logo">
+                <img src="Stylized_Logo_for_Premium_Furniture_Brand[1].jpg" alt="Maheswari Industries">
+              </div>
+              <h3>MAHESWARI INDUSTRIES</h3>
+              <p>Premium handcrafted furniture for modern living since 1995.</p>
+              <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+              </div>
+            </div>
+            <div class="footer-links">
+              <h4>Shop by Room</h4>
+              <ul>
+                <li><a href="#collections" onclick="filterByCategory('Living', event)">Living Room</a></li>
+                <li><a href="#collections" onclick="filterByCategory('Bedroom', event)">Bedroom</a></li>
+                <li><a href="#collections" onclick="filterByCategory('Dining', event)">Dining Room</a></li>
+                <li><a href="#collections" onclick="filterByCategory('Study', event)">Study Room</a></li>
+              </ul>
+            </div>
+            <div class="footer-links">
+              <h4>Categories</h4>
+              <ul>
+                <li><a href="#collections" onclick="filterByCategory('Sofa', event)">Sofas</a></li>
+                <li><a href="#collections" onclick="filterByCategory('Bed', event)">Beds</a></li>
+                <li><a href="#collections" onclick="filterByCategory('Dining Table', event)">Dining Tables</a></li>
+                <li><a href="#collections" onclick="filterByCategory('Wardrobe', event)">Wardrobes</a></li>
+              </ul>
+            </div>
+            <div class="footer-links">
+              <h4>Support</h4>
+              <ul>
+                <li><a href="orders.html">Track Order</a></li>
+                <li><a href="#">Return Policy</a></li>
+                <li><a href="#">Warranty</a></li>
+                <li><a href="#">Help Center</a></li>
+              </ul>
+            </div>
+            <div class="footer-links">
+              <h4>Company</h4>
+              <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Terms</a></li>
+                <li><a href="#">Privacy</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p>&copy; 2025 Maheswari Industries. All rights reserved.</p>
+            <div class="payment-icons">
+              <i class="fab fa-cc-visa"></i>
+              <i class="fab fa-cc-mastercard"></i>
+              <i class="fab fa-cc-amex"></i>
+              <i class="fab fa-cc-paypal"></i>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- WhatsApp Float -->
+      <a href="https://wa.me/917010266795" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+
+      <!-- Back to Top -->
+      <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-chevron-up"></i>
+      </button>
+
+      <!-- Cart Drawer -->
+      <div class="drawer-overlay" id="cartOverlay"></div>
+      <div class="drawer" id="cartDrawer">
+        <div class="drawer-header">
+          <h3><i class="fas fa-shopping-cart"></i> Shopping Cart</h3>
+          <button class="close-btn" id="closeCartBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-body" id="cartItems"></div>
+        <div class="drawer-footer">
+          <div class="cart-summary">
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="cartTotal">Contact for pricing</span>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="openCheckout()">Proceed to Checkout</button>
+          <button class="btn btn-outline-primary btn-block" onclick="closeCart()">Continue Shopping</button>
+        </div>
       </div>
-      <div class="contact-grid">
-        <div class="contact-form-card">
-          <h3>Send us a Message</h3>
-          <form id="contactForm">
-            <div class="form-row">
-              <div class="form-group">
-                <label>Full Name</label>
-                <input type="text" class="form-control" placeholder="Your name" required>
-              </div>
-              <div class="form-group">
-                <label>Phone Number</label>
-                <input type="tel" class="form-control" placeholder="+91 98765 43210" required>
-              </div>
+
+      <!-- Wishlist Drawer -->
+      <div class="drawer-overlay" id="wishlistOverlay"></div>
+      <div class="drawer" id="wishlistDrawer">
+        <div class="drawer-header">
+          <h3><i class="fas fa-heart"></i> My Wishlist</h3>
+          <button class="close-btn" id="closeWishlistBtn" onclick="toggleWishlist()"><i
+              class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-body" id="wishlistItems"></div>
+        <div class="drawer-footer">
+          <button class="btn btn-primary btn-block" onclick="toggleWishlist()">Continue Shopping</button>
+        </div>
+      </div>
+
+      <!-- Product Enquiry Modal -->
+      <div id="enquireModal" class="modal">
+        <div class="modal-content">
+          <button class="modal-close" onclick="closeEnquireModal()"><i class="fas fa-times"></i></button>
+          <div class="modal-header">
+            <h2>Product Enquiry</h2>
+            <p>Get more information about <strong id="enquireProductName"></strong></p>
+          </div>
+          <form id="enquireForm" onsubmit="submitEnquiry(event)">
+            <input type="hidden" id="enquireProductId">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input id="enquireName" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input id="enquirePhone" class="form-control" required>
             </div>
             <div class="form-group">
               <label>Email Address</label>
-              <input type="email" class="form-control" placeholder="your.email@example.com" required>
+              <input id="enquireEmail" type="email" class="form-control" required>
             </div>
             <div class="form-group">
               <label>Message</label>
-              <textarea class="form-control" rows="4" placeholder="Tell us about your requirements..."></textarea>
+              <textarea id="enquireMessage" class="form-control" rows="4"
+                placeholder="Tell us about your requirements..." required></textarea>
             </div>
             <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-paper-plane"></i> Send
-              Message</button>
+              Enquiry</button>
           </form>
         </div>
-        <div class="contact-info-card">
-          <h3>Contact Information</h3>
-          <div class="contact-info-item">
-            <i class="fas fa-map-marker-alt"></i>
-            <div>
-              <strong>Visit Our Store</strong>
-              <p>S.F.No.89/8B, Sri Krishna Industrial Estate,<br>Keeranatham Rd, Saravanampatti,<br>Coimbatore, Tamil
-                Nadu</p>
+      </div>
+
+      <!-- Admin Auth Modal -->
+      <div id="adminAuthModal" class="modal">
+        <div class="modal-content">
+          <button class="modal-close" onclick="closeAdminAuth()"><i class="fas fa-times"></i></button>
+          <div class="modal-header">
+            <div class="modal-icon"><i class="fas fa-lock"></i></div>
+            <h2>Admin Login</h2>
+            <p>Access the admin dashboard</p>
+          </div>
+          <form id="adminAuthForm" onsubmit="handleAdminAuth(event)">
+            <div class="form-group">
+              <label>Admin Username</label>
+              <input id="adminUser" class="form-control" placeholder="admin" required>
             </div>
-          </div>
-          <div class="contact-info-item">
-            <i class="fas fa-phone"></i>
-            <div>
-              <strong>Call Us</strong>
-              <p>+91 70102 66795<br>+91 94439 22807</p>
+            <div class="form-group">
+              <label>Admin Password</label>
+              <input id="adminPass" type="password" class="form-control" placeholder="••••••••" required>
             </div>
+            <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-sign-in-alt"></i> Admin
+              Login</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- User Auth Modal -->
+      <div id="authModal" class="modal">
+        <div class="modal-content auth-modal-content">
+          <button class="modal-close" onclick="closeAuth()"><i class="fas fa-times"></i></button>
+          <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+            <button class="auth-tab" onclick="switchAuthTab('register')">Sign Up</button>
           </div>
-          <div class="contact-info-item">
-            <i class="fas fa-envelope"></i>
-            <div>
-              <strong>Email Us</strong>
-              <p>hello@maheswari.com</p>
+          <form id="authForm" onsubmit="handleAuth(event)">
+            <input type="hidden" id="authMode" value="login">
+
+            <!-- Login Fields -->
+            <div id="loginFields">
+              <div class="form-group">
+                <label>Email or Username</label>
+                <input id="loginUser" class="form-control" placeholder="Enter email or username">
+                <small class="error-text" id="loginUserError"></small>
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input id="loginPass" type="password" class="form-control" placeholder="Enter password">
+                <small class="error-text" id="loginPassError"></small>
+              </div>
             </div>
-          </div>
-          <div class="contact-info-item">
-            <i class="fas fa-clock"></i>
-            <div>
-              <strong>Business Hours</strong>
-              <p>Monday - Saturday: 8:30 AM - 8:00 PM<br>Sunday: Closed</p>
+
+            <!-- Register Fields -->
+            <div id="registerFields" class="hidden">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input id="regName" class="form-control" placeholder="John Doe">
+                <small class="error-text" id="regNameError"></small>
+              </div>
+              <div class="form-group">
+                <label>Mobile Number *</label>
+                <input id="regPhone" type="tel" class="form-control" placeholder="9876543210">
+                <small class="error-text" id="regPhoneError"></small>
+              </div>
+              <div class="form-group">
+                <label>Email Address *</label>
+                <input id="regEmail" type="email" class="form-control" placeholder="your.email@example.com">
+                <small class="error-text" id="regEmailError"></small>
+              </div>
+              <div class="form-group">
+                <label>City *</label>
+                <input id="regCity" class="form-control" placeholder="Coimbatore">
+                <small class="error-text" id="regCityError"></small>
+              </div>
+              <div class="form-group">
+                <label>Password *</label>
+                <input id="regPass" type="password" class="form-control" placeholder="Min 6 characters">
+                <small class="error-text" id="regPassError"></small>
+              </div>
+              <div class="form-group">
+                <label>Confirm Password *</label>
+                <input id="regPassConfirm" type="password" class="form-control" placeholder="Re-enter password">
+                <small class="error-text" id="regPassConfirmError"></small>
+              </div>
             </div>
+
+            <button id="authSubmit" type="submit" class="btn btn-primary btn-block">Sign In</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Checkout Modal -->
+      <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+          <button class="modal-close" onclick="closeCheckout()"><i class="fas fa-times"></i></button>
+          <div class="modal-header">
+            <h2>Checkout</h2>
+            <p>Complete your order</p>
           </div>
-          <div class="social-links">
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-youtube"></i></a>
-          </div>
-          <a href="https://www.google.com/maps/search/S.F.No.89%2F8B,+Sri+Krishna+Industrial+Estate,+Keeranatham+Rd,+Saravanampatti,+Coimbatore,+Tamil+Nadu"
-            target="_blank" class="location-map">
-            <div class="location-map-overlay">
-              <span class="btn">View on Google Maps</span>
+          <form id="checkoutForm" onsubmit="handleCheckout(event)">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input id="shipName" class="form-control" placeholder="Recipient's name" required>
             </div>
-            <iframe
-              src="https://maps.google.com/maps?q=S.F.No.89/8B,%20Sri%20Krishna%20Industrial%20Estate,%20Keeranatham%20Rd,%20Saravanampatti,%20Coimbatore,%20Tamil%20Nadu&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
-          </a>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input id="shipPhone" class="form-control" placeholder="Contact number" required>
+            </div>
+            <div class="form-group">
+              <label>Delivery Address</label>
+              <textarea id="shipAddress" class="form-control" rows="3" placeholder="Full delivery address"
+                required></textarea>
+            </div>
+            <div class="form-row" style="display: flex; gap: 1rem;">
+              <div class="form-group" style="flex: 1;">
+                <label>City</label>
+                <input id="shipCity" class="form-control" placeholder="City" required>
+              </div>
+              <div class="form-group" style="flex: 1;">
+                <label>Pincode</label>
+                <input id="shipPincode" class="form-control" placeholder="Pincode" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Payment Method</label>
+              <select id="paymentMethod" class="form-control" onchange="togglePaymentNote()" required>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="Online Payment">Online Payment (UPI/Card)</option>
+              </select>
+              <p id="onlinePaymentNote"
+                style="display: none; font-size: 0.85rem; color: var(--primary); margin-top: 0.5rem;">
+                <i class="fas fa-info-circle"></i> Online payment gateway integration is coming soon! Please use Cash on
+                Delivery for now.
+              </p>
+            </div>
+
+            <div class="checkout-summary" id="checkoutSummary"
+              style="background: #f9f9f9; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+              <!-- Order summary via JS -->
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-check-circle"></i> Place
+              Order</button>
+          </form>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Newsletter -->
-  <section class="newsletter-section">
-    <div class="container">
-      <div class="newsletter-content">
-        <div class="newsletter-text">
-          <h2>Subscribe & Get 10% OFF</h2>
-          <p>Join our newsletter for exclusive deals and new arrivals.</p>
-        </div>
-        <form class="newsletter-form">
-          <input type="email" placeholder="Enter your email address" required>
-          <button type="submit" class="btn btn-primary">Subscribe</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="main-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <div class="footer-logo">
-            <img src="Stylized_Logo_for_Premium_Furniture_Brand[1].jpg" alt="Maheswari Industries">
+      <!-- Track Order Modal -->
+      <div id="trackOrderModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+          <button class="modal-close" onclick="closeTrackOrder()"><i class="fas fa-times"></i></button>
+          <div class="modal-header">
+            <div class="modal-icon"><i class="fas fa-truck"></i></div>
+            <h2>My Orders</h2>
+            <p>Track your recently placed orders</p>
           </div>
-          <h3>MAHESWARI INDUSTRIES</h3>
-          <p>Premium handcrafted furniture for modern living since 1995.</p>
-          <div class="footer-social">
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-youtube"></i></a>
+          <div id="orderTrackingList" style="max-height: 400px; overflow-y: auto; padding: 0.5rem;">
+            <!-- Orders will be listed here -->
           </div>
-        </div>
-        <div class="footer-links">
-          <h4>Shop by Room</h4>
-          <ul>
-            <li><a href="#collections" onclick="filterByCategory('Living', event)">Living Room</a></li>
-            <li><a href="#collections" onclick="filterByCategory('Bedroom', event)">Bedroom</a></li>
-            <li><a href="#collections" onclick="filterByCategory('Dining', event)">Dining Room</a></li>
-            <li><a href="#collections" onclick="filterByCategory('Study', event)">Study Room</a></li>
-          </ul>
-        </div>
-        <div class="footer-links">
-          <h4>Categories</h4>
-          <ul>
-            <li><a href="#collections" onclick="filterByCategory('Sofa', event)">Sofas</a></li>
-            <li><a href="#collections" onclick="filterByCategory('Bed', event)">Beds</a></li>
-            <li><a href="#collections" onclick="filterByCategory('Dining Table', event)">Dining Tables</a></li>
-            <li><a href="#collections" onclick="filterByCategory('Wardrobe', event)">Wardrobes</a></li>
-          </ul>
-        </div>
-        <div class="footer-links">
-          <h4>Support</h4>
-          <ul>
-            <li><a href="orders.html">Track Order</a></li>
-            <li><a href="#">Return Policy</a></li>
-            <li><a href="#">Warranty</a></li>
-            <li><a href="#">Help Center</a></li>
-          </ul>
-        </div>
-        <div class="footer-links">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#">Careers</a></li>
-            <li><a href="#">Terms</a></li>
-            <li><a href="#">Privacy</a></li>
-          </ul>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2025 Maheswari Industries. All rights reserved.</p>
-        <div class="payment-icons">
-          <i class="fab fa-cc-visa"></i>
-          <i class="fab fa-cc-mastercard"></i>
-          <i class="fab fa-cc-amex"></i>
-          <i class="fab fa-cc-paypal"></i>
-        </div>
-      </div>
-    </div>
-  </footer>
 
-  <!-- WhatsApp Float -->
-  <a href="https://wa.me/917010266795" class="whatsapp-float" target="_blank">
-    <i class="fab fa-whatsapp"></i>
-  </a>
-
-  <!-- Back to Top -->
-  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <i class="fas fa-chevron-up"></i>
-  </button>
-
-  <!-- Cart Drawer -->
-  <div class="drawer-overlay" id="cartOverlay"></div>
-  <div class="drawer" id="cartDrawer">
-    <div class="drawer-header">
-      <h3><i class="fas fa-shopping-cart"></i> Shopping Cart</h3>
-      <button class="close-btn" id="closeCartBtn"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="drawer-body" id="cartItems"></div>
-    <div class="drawer-footer">
-      <div class="cart-summary">
-        <div class="summary-row total">
-          <span>Total</span>
-          <span id="cartTotal">Contact for pricing</span>
-        </div>
-      </div>
-      <button class="btn btn-primary btn-block" onclick="openCheckout()">Proceed to Checkout</button>
-      <button class="btn btn-outline-primary btn-block" onclick="closeCart()">Continue Shopping</button>
-    </div>
-  </div>
-
-  <!-- Wishlist Drawer -->
-  <div class="drawer-overlay" id="wishlistOverlay"></div>
-  <div class="drawer" id="wishlistDrawer">
-    <div class="drawer-header">
-      <h3><i class="fas fa-heart"></i> My Wishlist</h3>
-      <button class="close-btn" id="closeWishlistBtn" onclick="toggleWishlist()"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="drawer-body" id="wishlistItems"></div>
-    <div class="drawer-footer">
-      <button class="btn btn-primary btn-block" onclick="toggleWishlist()">Continue Shopping</button>
-    </div>
-  </div>
-
-  <!-- Product Enquiry Modal -->
-  <div id="enquireModal" class="modal">
-    <div class="modal-content">
-      <button class="modal-close" onclick="closeEnquireModal()"><i class="fas fa-times"></i></button>
-      <div class="modal-header">
-        <h2>Product Enquiry</h2>
-        <p>Get more information about <strong id="enquireProductName"></strong></p>
-      </div>
-      <form id="enquireForm" onsubmit="submitEnquiry(event)">
-        <input type="hidden" id="enquireProductId">
-        <div class="form-group">
-          <label>Full Name</label>
-          <input id="enquireName" class="form-control" required>
-        </div>
-        <div class="form-group">
-          <label>Phone Number</label>
-          <input id="enquirePhone" class="form-control" required>
-        </div>
-        <div class="form-group">
-          <label>Email Address</label>
-          <input id="enquireEmail" type="email" class="form-control" required>
-        </div>
-        <div class="form-group">
-          <label>Message</label>
-          <textarea id="enquireMessage" class="form-control" rows="4" placeholder="Tell us about your requirements..."
-            required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-paper-plane"></i> Send Enquiry</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Admin Auth Modal -->
-  <div id="adminAuthModal" class="modal">
-    <div class="modal-content">
-      <button class="modal-close" onclick="closeAdminAuth()"><i class="fas fa-times"></i></button>
-      <div class="modal-header">
-        <div class="modal-icon"><i class="fas fa-lock"></i></div>
-        <h2>Admin Login</h2>
-        <p>Access the admin dashboard</p>
-      </div>
-      <form id="adminAuthForm" onsubmit="handleAdminAuth(event)">
-        <div class="form-group">
-          <label>Admin Username</label>
-          <input id="adminUser" class="form-control" placeholder="admin" required>
-        </div>
-        <div class="form-group">
-          <label>Admin Password</label>
-          <input id="adminPass" type="password" class="form-control" placeholder="••••••••" required>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-sign-in-alt"></i> Admin Login</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- User Auth Modal -->
-  <div id="authModal" class="modal">
-    <div class="modal-content auth-modal-content">
-      <button class="modal-close" onclick="closeAuth()"><i class="fas fa-times"></i></button>
-      <div class="auth-tabs">
-        <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
-        <button class="auth-tab" onclick="switchAuthTab('register')">Sign Up</button>
-      </div>
-      <form id="authForm" onsubmit="handleAuth(event)">
-        <input type="hidden" id="authMode" value="login">
-
-        <!-- Login Fields -->
-        <div id="loginFields">
-          <div class="form-group">
-            <label>Email or Username</label>
-            <input id="loginUser" class="form-control" placeholder="Enter email or username">
-            <small class="error-text" id="loginUserError"></small>
-          </div>
-          <div class="form-group">
-            <label>Password</label>
-            <input id="loginPass" type="password" class="form-control" placeholder="Enter password">
-            <small class="error-text" id="loginPassError"></small>
-          </div>
-        </div>
-
-        <!-- Register Fields -->
-        <div id="registerFields" class="hidden">
-          <div class="form-group">
-            <label>Full Name *</label>
-            <input id="regName" class="form-control" placeholder="John Doe">
-            <small class="error-text" id="regNameError"></small>
-          </div>
-          <div class="form-group">
-            <label>Mobile Number *</label>
-            <input id="regPhone" type="tel" class="form-control" placeholder="9876543210">
-            <small class="error-text" id="regPhoneError"></small>
-          </div>
-          <div class="form-group">
-            <label>Email Address *</label>
-            <input id="regEmail" type="email" class="form-control" placeholder="your.email@example.com">
-            <small class="error-text" id="regEmailError"></small>
-          </div>
-          <div class="form-group">
-            <label>City *</label>
-            <input id="regCity" class="form-control" placeholder="Coimbatore">
-            <small class="error-text" id="regCityError"></small>
-          </div>
-          <div class="form-group">
-            <label>Password *</label>
-            <input id="regPass" type="password" class="form-control" placeholder="Min 6 characters">
-            <small class="error-text" id="regPassError"></small>
-          </div>
-          <div class="form-group">
-            <label>Confirm Password *</label>
-            <input id="regPassConfirm" type="password" class="form-control" placeholder="Re-enter password">
-            <small class="error-text" id="regPassConfirmError"></small>
-          </div>
-        </div>
-
-        <button id="authSubmit" type="submit" class="btn btn-primary btn-block">Sign In</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Checkout Modal -->
-  <div id="checkoutModal" class="modal">
-    <div class="modal-content">
-      <button class="modal-close" onclick="closeCheckout()"><i class="fas fa-times"></i></button>
-      <div class="modal-header">
-        <h2>Checkout</h2>
-        <p>Complete your order</p>
-      </div>
-      <form id="checkoutForm" onsubmit="handleCheckout(event)">
-        <div class="form-group">
-          <label>Full Name</label>
-          <input id="shipName" class="form-control" placeholder="Recipient's name" required>
-        </div>
-        <div class="form-group">
-          <label>Phone Number</label>
-          <input id="shipPhone" class="form-control" placeholder="Contact number" required>
-        </div>
-        <div class="form-group">
-          <label>Delivery Address</label>
-          <textarea id="shipAddress" class="form-control" rows="3" placeholder="Full delivery address"
-            required></textarea>
-        </div>
-        <div class="form-row" style="display: flex; gap: 1rem;">
-          <div class="form-group" style="flex: 1;">
-            <label>City</label>
-            <input id="shipCity" class="form-control" placeholder="City" required>
-          </div>
-          <div class="form-group" style="flex: 1;">
-            <label>Pincode</label>
-            <input id="shipPincode" class="form-control" placeholder="Pincode" required>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>Payment Method</label>
-          <select id="paymentMethod" class="form-control" onchange="togglePaymentNote()" required>
-            <option value="Cash on Delivery">Cash on Delivery</option>
-            <option value="Online Payment">Online Payment (UPI/Card)</option>
-          </select>
-          <p id="onlinePaymentNote"
-            style="display: none; font-size: 0.85rem; color: var(--primary); margin-top: 0.5rem;">
-            <i class="fas fa-info-circle"></i> Online payment gateway integration is coming soon! Please use Cash on
-            Delivery for now.
-          </p>
-        </div>
-
-        <div class="checkout-summary" id="checkoutSummary"
-          style="background: #f9f9f9; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
-          <!-- Order summary via JS -->
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-check-circle"></i> Place Order</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Track Order Modal -->
-  <div id="trackOrderModal" class="modal">
-    <div class="modal-content" style="max-width: 600px;">
-      <button class="modal-close" onclick="closeTrackOrder()"><i class="fas fa-times"></i></button>
-      <div class="modal-header">
-        <div class="modal-icon"><i class="fas fa-truck"></i></div>
-        <h2>My Orders</h2>
-        <p>Track your recently placed orders</p>
-      </div>
-      <div id="orderTrackingList" style="max-height: 400px; overflow-y: auto; padding: 0.5rem;">
-        <!-- Orders will be listed here -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Scripts -->
-  <script src="js/script.js"></script>
+      <!-- Scripts -->
+      <script src="js/script.js"></script>
 </body>
 
 </html>

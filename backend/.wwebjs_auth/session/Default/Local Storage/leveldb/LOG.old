@@ -1,3 +1,5 @@
-2026/03/28-22:53:44.388 62c4 Reusing MANIFEST D:\MENTOR\Consultany Projects\Maheswari Industries 2\Maheswari Industries\backend\.wwebjs_auth\session\Default\Local Storage\leveldb/MANIFEST-000001
-2026/03/28-22:53:44.395 62c4 Recovering log #7
-2026/03/28-22:53:44.401 62c4 Reusing old log D:\MENTOR\Consultany Projects\Maheswari Industries 2\Maheswari Industries\backend\.wwebjs_auth\session\Default\Local Storage\leveldb/000007.log 
+2026/07/15-11:46:55.603 15d4 Reusing MANIFEST D:\PROJECT\Maheswari Industries\Maheswari Industries\backend\.wwebjs_auth\session\Default\Local Storage\leveldb/MANIFEST-000001
+2026/07/15-11:46:55.620 15d4 Recovering log #7
+2026/07/15-11:46:55.620 15d4 Level-0 table #3: started
+2026/07/15-11:46:56.233 15d4 Level-0 table #3: 20643 bytes OK
+2026/07/15-11:46:56.441 15d4 Delete type=0 #7

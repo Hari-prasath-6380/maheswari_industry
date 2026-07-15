@@ -73,42 +73,68 @@
                                 class="fas fa-tachometer-alt"></i> Dashboard</a>
                     </div>
                 </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+        <div class="mobile-nav" id="mobileNav">
+            <div class="mobile-nav-header">
+                <span>Menu</span>
+                <button class="mobile-nav-close" onclick="closeMobileNav()">&times;</button>
+            </div>
+            <div class="mobile-search-bar">
+                <input type="text" id="mobileSearchInput" placeholder="Search furniture...">
+                <button onclick="window.location.href='index.html'; closeMobileNav();"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="mobile-nav-body">
+                <a href="index.html" onclick="closeMobileNav()"><i class="fas fa-home"></i> Home</a>
+                <a href="index.html#collections" onclick="closeMobileNav()"><i class="fas fa-couch"></i> Shop</a>
+                <a href="#" onclick="closeMobileNav(); toggleWishlist();"><i class="fas fa-heart"></i> Wishlist</a>
+                <a href="cart.html" onclick="closeMobileNav()"><i class="fas fa-shopping-cart"></i> Cart</a>
+                <a href="orders.html" onclick="closeMobileNav()"><i class="fas fa-truck"></i> My Orders</a>
+                <a href="#" onclick="closeMobileNav(); openAuth('login');"><i class="fas fa-user"></i> Account</a>
             </div>
         </div>
     </header>
 
     <main>
-        <section class="cart-page-section" style="padding: 4rem 0; min-height: 60vh; background: #fdfdfd;">
+        <section class="page-section">
             <div class="container">
-                <button class="btn btn-outline-primary" onclick="window.location.href='index.html'" style="margin-bottom: 2rem;">
-                    <i class="fas fa-arrow-left"></i> Back to Home
-                </button>
-                <h2 style="margin-bottom: 2rem; color: var(--primary);">Your Shopping Cart</h2>
-                <div class="cart-layout" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                <div class="page-back-btn">
+                    <button class="btn btn-outline-primary" onclick="window.location.href='index.html'">
+                        <i class="fas fa-arrow-left"></i> Back to Home
+                    </button>
+                </div>
+                <h2>Your Shopping Cart</h2>
+                <div class="cart-layout">
                     <!-- Cart Items List reused from existing script -->
-                    <div id="cartItems" style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); min-height: 300px;">
+                    <div class="page-card" id="cartItems">
                         <!-- Items rendered by renderCart() -->
                     </div>
                     
                     <!-- Order Summary -->
-                    <div class="cart-summary" style="background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); align-self: start;">
-                        <h3 style="margin-bottom: 1.5rem; color: var(--primary); border-bottom: 1px solid #eee; padding-bottom: 1rem;">Order Summary</h3>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 1.1rem; color: #555;">
+                    <div class="order-summary-card" id="orderSummary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-line">
                             <span>Subtotal</span>
                             <span id="cartTotal">₹0</span>
                         </div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-size: 1.1rem; color: #555;">
+                        <div class="summary-line shipping">
                             <span>Shipping</span>
-                            <span style="color: #27ae60;">Free</span>
+                            <span>Free</span>
                         </div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 2rem; font-size: 1.3rem; font-weight: 700; color: var(--primary); border-top: 1px solid #eee; padding-top: 1rem;">
+                        <div class="summary-total">
                             <span>Total</span>
                             <span id="cartTotalFinal">₹0</span>
                         </div>
-                        <button class="btn btn-primary btn-block" onclick="openCheckout()" style="padding: 1rem; font-size: 1.1rem;">
+                        <button class="btn btn-primary btn-block checkout-btn-lg" onclick="openCheckout()">
                             <i class="fas fa-lock"></i> Secure Checkout
                         </button>
-                        <button class="btn btn-outline-primary btn-block" onclick="window.location.href='index.html'" style="padding: 1rem; font-size: 1.1rem; margin-top: 0.75rem;">
+                        <button class="btn btn-outline-primary btn-block continue-btn-lg" onclick="window.location.href='index.html'">
                             <i class="fas fa-shopping-bag"></i> Continue Shopping
                         </button>
                     </div>
@@ -117,11 +143,9 @@
         </section>
     </main>
 
-    <footer class="main-footer" style="padding: 4rem 0; background: #1a1a1a; color: #fff;">
+    <footer class="simple-footer">
         <div class="container">
-            <div style="text-align: center;">
-                <p>&copy; 2026 Sri Maheswari Industries. All rights reserved.</p>
-            </div>
+            <p>&copy; 2026 Sri Maheswari Industries. All rights reserved.</p>
         </div>
     </footer>
 
@@ -241,12 +265,12 @@
                     <textarea id="shipAddress" class="form-control" rows="3" placeholder="Full delivery address"
                         required></textarea>
                 </div>
-                <div class="form-row" style="display: flex; gap: 1rem;">
-                    <div class="form-group" style="flex: 1;">
+                <div class="form-row">
+                    <div class="form-group">
                         <label>City</label>
                         <input id="shipCity" class="form-control" placeholder="City" required>
                     </div>
-                    <div class="form-group" style="flex: 1;">
+                    <div class="form-group">
                         <label>Pincode</label>
                         <input id="shipPincode" class="form-control" placeholder="Pincode" required>
                     </div>
@@ -289,9 +313,6 @@
                 });
                 observer.observe(totalEl, { childList: true, characterData: true, subtree: true });
             }
-            
-            // Re-define renderCart directly in this page to apply a standalone style, or just let script.js format it.
-            // script.js will render it into #cartItems perfectly fine since it outputs a list.
         });
     </script>
 </body>

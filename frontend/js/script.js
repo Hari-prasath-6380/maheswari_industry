@@ -1511,9 +1511,12 @@ function updateSaleTimer() {
 function initSearch() {
   const headerSearch = document.getElementById('headerSearch');
   const searchBtn = document.querySelector('.search-btn');
+  const mobileSearch = document.getElementById('mobileSearchInput');
+  const mobileSearchBtn = document.getElementById('mobileSearchBtn');
 
-  const executeSearch = () => {
-    const val = headerSearch.value.trim();
+  const executeSearch = (inputEl) => {
+    if (!inputEl) return;
+    const val = inputEl.value.trim();
     // Scroll to products section with offset
     const collectionsSection = document.getElementById('collections');
     if (collectionsSection) {
@@ -1526,12 +1529,28 @@ function initSearch() {
 
   if (headerSearch) {
     headerSearch.addEventListener('keyup', (e) => {
-      if (e.key === 'Enter') executeSearch();
+      if (e.key === 'Enter') executeSearch(headerSearch);
     });
   }
 
-  if (searchBtn) {
-    searchBtn.addEventListener('click', executeSearch);
+  if (searchBtn && headerSearch) {
+    searchBtn.addEventListener('click', () => executeSearch(headerSearch));
+  }
+
+  if (mobileSearch) {
+    mobileSearch.addEventListener('keyup', (e) => {
+      if (e.key === 'Enter') {
+        executeSearch(mobileSearch);
+        closeMobileNav();
+      }
+    });
+  }
+
+  if (mobileSearchBtn && mobileSearch) {
+    mobileSearchBtn.addEventListener('click', () => {
+      executeSearch(mobileSearch);
+      closeMobileNav();
+    });
   }
 }
 
