@@ -1,8 +1,10 @@
 const express = require("express");
 const path = require("path");
 const cors = require("cors");
+const compression = require("compression");
 const bcrypt = require("bcryptjs");
 const multer = require("multer");
+const sharp = require("sharp");
 const { connectDB } = require("./db");
 const User = require("./models/User");
 const Image = require("./models/Image");
@@ -12,34 +14,79 @@ const Order = require("./models/Order");
 require("dotenv").config();
 
 // ============================================================
-// 📱 WHATSAPP INTEGRATION — Import WhatsApp notification module
+// 📱 WHATSAPP INTEGRATION — Optional, graceful fallback
 // ============================================================
-const { sendOrderNotification } = require("./whatsapp");
+let sendOrderNotification = async () => {};
+try {
+  const whatsapp = require("./whatsapp");
+  sendOrderNotification = whatsapp.sendOrderNotification || sendOrderNotification;
+  console.log("✅ WhatsApp module loaded");
+} catch (e) {
+  console.log("ℹ️ WhatsApp module not loaded (optional)");
+}
 // ============================================================
 
 const app = express();
+
+// Enable gzip compression
+app.use(compression());
+
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+
+// Cache control headers for static assets
+const staticOptions = {
+  maxAge: '7d',
+  setHeaders: (res, path) => {
+    if (path.endsWith('.css') || path.endsWith('.js')) {
+      res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+    } else if (path.endsWith('.jpg') || path.endsWith('.png') || path.endsWith('.webp')) {
+      res.setHeader('Cache-Control', 'public, max-age=2592000');
+    } else {
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+    }
+  }
+};
 
 // In-memory cache for products and metadata
 let cachedProducts = null;
 let cachedCategories = null;
 
+// Optimized image formatting with sharp compression
+async function formatProductImage(imgBuffer) {
+  if (!imgBuffer) return null;
+  try {
+    // Check if it's already a base64 string or URL
+    if (typeof imgBuffer === 'string') return imgBuffer;
+    
+    const buffer = Buffer.isBuffer(imgBuffer) ? imgBuffer : Buffer.from(imgBuffer);
+    
+    // Compress with sharp - resize to max 800px width, convert to webp
+    const compressed = await sharp(buffer)
+      .resize(800, 800, { fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 70 })
+      .toBuffer();
+    
+    return compressed.toString("base64");
+  } catch (e) {
+    return null;
+  }
+}
+
 async function refreshProductCache() {
   try {
     const Product = require("./models/Product");
     const products = await Product.find();
-    cachedProducts = products.map(p => ({
+    
+    // Process images in parallel with sharp compression
+    const processedProducts = await Promise.all(products.map(async (p) => ({
       ...p._doc,
       id: p._id,
-      img: (() => {
-        if (!p.img) return null;
-        if (typeof p.img === 'string') return p.img;
-        if (Buffer.isBuffer(p.img)) return p.img.toString("base64");
-        if (p.img.buffer && Buffer.isBuffer(p.img.buffer)) return p.img.buffer.toString("base64");
-        try { return p.img.toString("base64"); } catch (e) { return null; }
-      })()
-    }));
+      img: await formatProductImage(p.img)
+    })));
+    
+    cachedProducts = processedProducts;
 
     // Refresh categories cache
     const catSet = new Set();
@@ -73,21 +120,24 @@ app.get("/refresh-cache", async (req, res) => {
   res.json({ message: "Cache refreshed successfully", productsCount: cachedProducts?.length || 0 });
 });
 
-// Serve static files from the root directory
-// Serve static files from the frontend and root directories
-app.use('/css', express.static(path.join(__dirname, '../css')));
-app.use('/js', express.static(path.join(__dirname, '../js')));
-app.use('/frontend', express.static(path.join(__dirname, '../frontend')));
-app.use(express.static(path.join(__dirname, '../frontend'))); // Prefer frontend files
-app.use(express.static(path.join(__dirname, '../')));
+// Serve static files from the frontend directory with caching
+app.use('/css', express.static(path.join(__dirname, '../frontend/css'), staticOptions));
+app.use('/js', express.static(path.join(__dirname, '../frontend/js'), staticOptions));
+app.use('/img', express.static(path.join(__dirname, '../frontend/img'), staticOptions));
+app.use(express.static(path.join(__dirname, '../frontend'), staticOptions));
+
 // Serve index.html at root
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "../frontend/index.html"));
+  res.sendFile(path.join(__dirname, "../frontend/index.html"), {
+    headers: { 'Cache-Control': 'public, max-age=3600' }
+  });
 });
 
 // For admin and other root html files
 app.get("/admin", (req, res) => {
-  res.sendFile(path.join(__dirname, "../frontend/admin.html"));
+  res.sendFile(path.join(__dirname, "../frontend/admin.html"), {
+    headers: { 'Cache-Control': 'public, max-age=3600' }
+  });
 });
 
 // Connect to Database
@@ -96,7 +146,7 @@ connectDB().then(async () => {
   await refreshProductCache();
 });
 
-const upload = multer();
+const upload = multer({ limits: { fileSize: 10 * 1024 * 1024 } }); // 10MB max
 
 // Register
 app.post("/register", async (req, res) => {
@@ -213,16 +263,19 @@ app.post("/orders", async (req, res) => {
     await User.findByIdAndUpdate(userId, { cart: [] });
 
     // ── 📱 WHATSAPP NOTIFICATION ─────────────────────────────
-    // Fetch the user's name to include in the WhatsApp message
-    const user = await User.findById(userId).select("name");
-    sendOrderNotification({
-      customerName: shippingAddress.fullName || (user && user.name) || "Customer",
-      phone: shippingAddress.phone,
-      items: items,
-      totalAmount: totalAmount,
-      paymentMethod: paymentMethod || "Cash on Delivery",
-      shippingAddress
-    });
+    try {
+      const user = await User.findById(userId).select("name");
+      sendOrderNotification({
+        customerName: shippingAddress.fullName || (user && user.name) || "Customer",
+        phone: shippingAddress.phone,
+        items: items,
+        totalAmount: totalAmount,
+        paymentMethod: paymentMethod || "Cash on Delivery",
+        shippingAddress
+      });
+    } catch (e) {
+      console.log("WhatsApp notification skipped:", e.message);
+    }
     // ─────────────────────────────────────────────────────────
 
     res.json({ message: "Order placed successfully", orderId: order._id });
@@ -259,7 +312,7 @@ app.patch("/orders/:id/status", async (req, res) => {
   }
 });
 
-// Upload Image
+// Upload Image - with sharp compression
 app.post("/upload", upload.single("image"), async (req, res) => {
   try {
     const { user_id } = req.body;
@@ -268,8 +321,14 @@ app.post("/upload", upload.single("image"), async (req, res) => {
       return res.status(400).json({ message: "No image uploaded" });
     }
 
+    // Compress image before storing
+    const compressed = await sharp(req.file.buffer)
+      .resize(1200, 1200, { fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 75 })
+      .toBuffer();
+
     const newImage = new Image({
-      image: req.file.buffer,
+      image: compressed,
       uploaded_by: user_id
     });
 
@@ -322,13 +381,7 @@ app.get("/products/:id", async (req, res) => {
     const formatted = {
       ...product._doc,
       id: product._id,
-      img: (() => {
-        if (!product.img) return null;
-        if (typeof product.img === 'string') return product.img;
-        if (Buffer.isBuffer(product.img)) return product.img.toString("base64");
-        if (product.img.buffer && Buffer.isBuffer(product.img.buffer)) return product.img.buffer.toString("base64");
-        try { return product.img.toString("base64"); } catch (e) { return null; }
-      })()
+      img: await formatProductImage(product.img)
     };
     res.json(formatted);
   } catch (err) {
@@ -382,6 +435,12 @@ app.post("/products", upload.single("image"), async (req, res) => {
     const { title, category, subcategory, price, desc, originalPrice } = req.body;
     if (!req.file) return res.status(400).json({ message: "Image is required" });
 
+    // Compress image before storing
+    const compressed = await sharp(req.file.buffer)
+      .resize(800, 800, { fit: 'inside', withoutEnlargement: true })
+      .webp({ quality: 70 })
+      .toBuffer();
+
     const newProduct = new Product({
       title,
       category,
@@ -389,8 +448,8 @@ app.post("/products", upload.single("image"), async (req, res) => {
       price: Number(price),
       originalPrice: Number(originalPrice || 0),
       desc: desc || title,
-      img: req.file.buffer,
-      imgType: req.file.mimetype
+      img: compressed,
+      imgType: 'image/webp'
     });
 
     await newProduct.save();
@@ -415,8 +474,13 @@ app.patch("/products/:id", upload.single("image"), async (req, res) => {
     };
 
     if (req.file) {
-      updateData.img = req.file.buffer;
-      updateData.imgType = req.file.mimetype;
+      // Compress image before updating
+      const compressed = await sharp(req.file.buffer)
+        .resize(800, 800, { fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: 70 })
+        .toBuffer();
+      updateData.img = compressed;
+      updateData.imgType = 'image/webp';
     }
 
     const updatedProduct = await Product.findByIdAndUpdate(req.params.id, updateData, { returnDocument: 'after' });

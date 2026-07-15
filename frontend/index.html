@@ -8,20 +8,54 @@
   <meta name="description"
     content="Shop premium handcrafted furniture online at Maheswari Industries. Explore sofas, beds, dining tables, wardrobes & more with free delivery across India." />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!-- Preconnect to critical origins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Fonts (preload critical + deferred) -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"></noscript>
 
-  <!-- Styles -->
-  <link rel="stylesheet" href="css/style.css">
+  <!-- Icons (deferred) -->
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
-  <!-- PDF Generation -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+  <!-- Critical CSS inline first, then full stylesheet -->
+  <style>
+    /* Critical inline styles for above-the-fold content */
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Outfit',sans-serif;color:#333;background:#fff;line-height:1.6;overflow-x:hidden}
+    .container{max-width:1280px;margin:0 auto;padding:0 20px}
+    .main-header{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08);position:sticky;top:0;z-index:1000}
+    .header-content{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;gap:30px}
+    .brand{display:flex;align-items:center;gap:12px;cursor:pointer;flex-shrink:0}
+    .logo-box{width:55px;height:55px;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);flex-shrink:0}
+    .logo-box img{width:100%;height:100%;object-fit:cover}
+    .brand-text h1{font-size:1.4rem;color:#8B4513;letter-spacing:1px}
+    .search-bar{flex:1;max-width:500px;display:flex;border:2px solid #e0e0e0;border-radius:8px;overflow:hidden}
+    .search-bar input{flex:1;padding:12px 20px;border:none;outline:none;font-size:14px;font-family:inherit;min-width:0}
+    .search-btn{background:#8B4513;color:#fff;border:none;padding:0 20px;cursor:pointer}
+    .header-actions{display:flex;align-items:center;gap:25px}
+    .header-action-item{display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative}
+    .header-action-item i{font-size:20px;color:#333;margin-bottom:2px}
+    .header-action-item span{font-size:11px;color:#757575}
+    .action-badge{position:absolute;top:-8px;right:-8px;background:#E74C3C;color:#fff;font-size:10px;font-weight:600;padding:2px 6px;border-radius:10px;min-width:18px;text-align:center}
+    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:5px}
+    .hamburger span{width:25px;height:3px;background:#333;border-radius:2px;transition:all .3s ease}
+    @media(max-width:992px){.hamburger{display:flex}.search-bar{display:none}}
+    @media(max-width:576px){.logo-box{width:40px;height:40px}.brand-text h1{font-size:.95rem}.header-content{padding:10px 12px;gap:10px}.header-actions{gap:12px}}
+  </style>
+  <link rel="stylesheet" href="css/style.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="css/style.css"></noscript>
+
+  <!-- preload hero image -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2000&q=60" fetchpriority="high">
+
+  <!-- PDF Generation (deferred, only needed on admin/orders pages) -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
 </head>
 
 <body>
